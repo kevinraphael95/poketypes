@@ -36,8 +36,8 @@ function nouvelle(){
   const a=propres.length&&Math.random()<.6?rand(propres):rand(groupes[v]);
   q={att,def,a,v,stab:att.t.includes(a),fini:false};
   sprite("a",att);sprite("b",def);hud("a",att,100);hud("b",def,100);
-  $("msg").textContent=`${att.n} lance ${MOVES[a]} !`;
-  $("sky").innerHTML=`Attaque ${badge(a)} : efficace ou pas ?`;
+  $("msg").innerHTML=`${att.n} lance ${MOVES[a]} ${badge(a)}`;
+  $("sky").textContent="";
   $("expl").hidden=true;$("act").disabled=true;
   $("choix").replaceChildren(...[0,.25,.5,1,2,4].map((val,i)=>{
     const b=document.createElement("button");
