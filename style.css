@@ -637,3 +637,50 @@ dialog::backdrop {
 
 @media (max-width: 620px) { .menu { grid-template-columns: 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { .sp { animation: none !important; } }
+
+/* ===== Bulles et plateformes (comme SpeedTier) ===== */
+.base.a { left: calc(25% - 15em); }
+.base.b { right: calc(25% - 10em); }
+#img-a { left: 25%; }
+#img-b { left: 75%; }
+#hud-b { left: auto; bottom: auto; right: calc(25% + 11em); top: 0.6em; }
+#hud-a { right: auto; top: auto; left: calc(25% + 16em); bottom: 1.4em; }
+
+/* le label passe à droite pour ne pas être sous la bulle */
+.battle-label { left: auto; right: 0.6em; transform: none; }
+
+/* pointe ombrée, tournée vers la plateforme */
+.hud { box-shadow: none; }
+#hud-a { border-radius: 0.7em 0.7em 0.7em 0; }
+#hud-b { border-radius: 0.7em 0.7em 0 0.7em; }
+.hud::after {
+  content: "";
+  position: absolute;
+  top: 45%;
+  bottom: calc(-0.55em - 0.22em);
+  background: #40484c;
+}
+#hud-a::after {
+  left: calc(-1.5em - 0.22em);
+  right: 1em;
+  clip-path: polygon(0 100%, 1.5em 0, 1.5em calc(100% - 0.55em), 100% calc(100% - 0.55em), calc(100% - 0.55em) 100%);
+}
+#hud-b::after {
+  left: 1em;
+  right: calc(-1.5em - 0.22em);
+  clip-path: polygon(0 calc(100% - 0.55em), calc(100% - 1.5em) calc(100% - 0.55em), calc(100% - 1.5em) 0, 100% 100%, 0.55em 100%);
+}
+
+@media (max-width: 620px) {
+  .base.a { left: calc(25% - 10em); }
+  .base.b { right: calc(25% - 7em); }
+  #hud-b { left: 0.5em; right: auto; }
+  #hud-a { right: 0.5em; left: auto; }
+}
+@media (orientation: portrait) and (max-width: 620px) {
+  .base.a { left: calc(25% - 7em); }
+  .base.b { right: calc(25% - 5.5em); }
+  .hud { width: 13.6em; }
+  #hud-b { top: 0.4em; }
+  #hud-a { bottom: 1em; }
+}
