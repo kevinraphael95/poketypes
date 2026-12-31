@@ -23,3 +23,6 @@
 
 @media (max-width: 620px) { .menu { grid-template-columns: 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { .sp { animation: none !important; } }
+
+/* PokéTactique cache cette ligne avant la réponse : ici on la garde (type de l’attaque) */
+.screen:has(#act:disabled) #sky { display: block; }
