@@ -116,11 +116,19 @@ async function nouvelle(){
   }
   charge=false;
 }
+// ===== SON (comme PokéTactique) =====
+let mute=false;
+function beep(notes){
+  if(mute)return;
+  try{const ctx=new AudioContext();notes.forEach((n,i)=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.09;o.type="square";o.frequency.value=n;g.gain.setValueAtTime(.04,t);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.13)});setTimeout(()=>ctx.close(),800)}catch(e){}
+}
+$("sound").onclick=()=>{mute=!mute;$("sound").textContent="Son : "+(mute?"non":"oui")};
 function repondre(val){
   if(!q||q.fini)return;
   q.fini=true;
   const juste=val===q.v,total=q.v*(q.stab?1.5:1);
   if(juste){score++;streak++}else streak=0;
+  beep(juste?[523,659,784,1047]:[220,165]);
   $("score").textContent=score;$("streak").textContent=streak;
   [...$("choix").children].forEach(b=>{
     b.disabled=true;
