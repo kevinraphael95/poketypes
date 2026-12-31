@@ -1,0 +1,25 @@
+/* Base : le style de PokéTactique (terrain, fiches, message) */
+@import url("https://kevinraphael95.github.io/poketactique/style.css");
+
+/* ===== Cartes de réponse ===== */
+.menu { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0.1em 0.4em 0.4em; }
+.menu .move.opt { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.1em; min-height: 4.6em; padding: 0.4em; color: #fff; background: var(--t); text-align: center; font-weight: 800; text-shadow: 0.08em 0.08em #0008; }
+.move.opt b { font-size: 1.5em; }
+
+/* ===== Combat ===== */
+.sp.attaque { animation: attaque 0.5s; }
+.sp.touche { animation: touche 0.6s 0.35s; }
+@keyframes attaque { 40% { margin-left: 5em; margin-bottom: 2em; } }
+@keyframes touche { 25%, 75% { opacity: 0; } 50% { opacity: 1; } }
+
+/* ===== Tableau des types ===== */
+#table-scroll { overflow: auto; min-height: 0; }
+#tab { margin: auto; border-collapse: collapse; font-size: 0.75rem; text-align: center; }
+#tab th, #tab td { min-width: 2.1rem; height: 1.7rem; border: 1px solid #39445f; }
+#tab th { background: var(--c, #1a2030); }
+.x2 { background: #168a43; }
+.x05 { background: #b43b3b; }
+.x0 { background: #000; }
+
+@media (max-width: 620px) { .menu { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { .sp { animation: none !important; } }

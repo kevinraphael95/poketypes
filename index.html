@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PokéTypes — Le quiz des types</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <strong class="brand">PokéTypes</strong>
+  <span class="stats">Score <b id="score">0</b> Série <b id="streak">0</b></span>
+  <span class="top-actions"><button id="voir">Tableau des types</button></span>
+</header>
+<main class="game"><div class="screen">
+  <div class="field">
+    <div class="battle-label">COMBAT DES TYPES</div>
+    <div class="base a"></div><div class="base b"></div>
+    <img class="sp" id="img-a" alt=""><img class="sp" id="img-b" alt="">
+    <div class="hud" id="hud-a"></div><div class="hud" id="hud-b"></div>
+  </div>
+  <div class="talk"><div class="dialogue"><div id="msg"></div><div id="sky"></div></div><button id="act">Tour suivant</button></div>
+  <div class="battle-menu"><div class="menu" id="choix"></div></div>
+  <div class="explanation" id="expl"></div>
+</div></main>
+<footer>Projet de fan non officiel. Sprites © Nintendo / Game Freak.</footer>
+<dialog id="dlg">
+  <div class="guide-head"><h2>Ligne : attaque, colonne : défenseur</h2><button id="fermer">Fermer</button></div>
+  <div id="table-scroll"><table id="tab"></table></div>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
