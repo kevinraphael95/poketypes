@@ -1,5 +1,6 @@
 /* PokéTypes (l'image de fond est dans fond.css) */
 @import url("fond.css");
+@import url("meteo.css");
 
 /* ===== 1. Base ===== */
 html { background: #0e1018; scrollbar-color: #39445f #0e1018; }
@@ -31,7 +32,7 @@ footer { max-width: var(--largeur); color: #7d8398; font-size: 0.7rem; text-alig
 .game { width: var(--largeur); container-type: inline-size; }
 .screen { position: relative; font-size: 1.5cqw; background: #283048; border: 0.3em solid #000; border-radius: 0.8em; overflow: hidden; }
 .field { position: relative; height: 23.5em; overflow: hidden; background: var(--fond) center 62% / cover; image-rendering: pixelated; }
-.fx { display: none; }
+.fx { position: absolute; inset: 0; pointer-events: none; }
 .battle-label {
   position: absolute; top: 0.6em; right: 0.6em; z-index: 3; padding: 0.2em 1em;
   color: #fff; background: #182438cc; border: 1px solid #fff5; border-radius: 2em;
@@ -48,20 +49,7 @@ footer { max-width: var(--largeur); color: #7d8398; font-size: 0.7rem; text-alig
 #img-b { left: 75%; bottom: 11.2em; height: 10.5em; }
 
 /* ===== 4. Barres (PV) et bulles ===== */
-.hud { position: absolute; z-index: 4; width: 23em; padding: 0.35em 1em 0.55em; background: #f8f8e8; border: 0.22em solid #40484c; }
-/* adversaire en haut à gauche, ton Pokémon en bas à droite */
-#hud-b { right: calc(25% + 11em); top: 0.6em; border-radius: 0.7em 0.7em 0 0.7em; }
-#hud-a { left: calc(25% + 16em); bottom: 1.4em; border-radius: 0.7em 0.7em 0.7em 0; }
-/* pointe ombrée vers la plateforme */
-.hud::after { content: ""; position: absolute; top: 45%; bottom: calc(-0.55em - 0.22em); background: #40484c; }
-#hud-a::after {
-  left: calc(-1.5em - 0.22em); right: 1em;
-  clip-path: polygon(0 100%, 1.5em 0, 1.5em calc(100% - 0.55em), 100% calc(100% - 0.55em), calc(100% - 0.55em) 100%);
-}
-#hud-b::after {
-  left: 1em; right: calc(-1.5em - 0.22em);
-  clip-path: polygon(0 calc(100% - 0.55em), calc(100% - 1.5em) calc(100% - 0.55em), calc(100% - 1.5em) 0, 100% 100%, 0.55em 100%);
-}
+.hud { position: absolute; width: 23em; padding: 0.35em 1em 0.55em; background: #f8f8e8; border: 0.22em solid #40484c; }
 .hud-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5em; font-weight: 800; }
 .hud-top strong { font-size: 1.35em; }
 .hud-types { display: flex; gap: 0.3em; margin: 0.1em 0 0.25em; }
@@ -165,11 +153,8 @@ dialog::backdrop { background: #000a; }
   .top { justify-content: center; }
   .screen { font-size: 2.5cqw; }
   .field { height: 24em; }
-  .base.a { left: calc(25% - 10em); width: 20em; }
+  .base.a { left: calc(25% - 8em); width: 16em; }
   .base.b { right: calc(25% - 7em); width: 14em; }
-  .hud { width: 19em; }
-  #hud-b { left: 0.5em; right: auto; }
-  #hud-a { right: 0.5em; left: auto; }
   .talk { flex-direction: column; text-align: center; }
   .guide-content { grid-template-columns: 1fr; }
 }
@@ -184,13 +169,10 @@ dialog::backdrop { background: #000a; }
   .screen { font-size: 3.55cqw; }
   .field { height: 15.5em; }
   .battle-label { display: none; }
-  .base.a { left: calc(25% - 7em); bottom: -1.2em; width: 14em; height: 4em; }
+  .base.a { left: calc(25% - 5.5em); bottom: -1.2em; width: 11em; height: 4em; }
   .base.b { right: calc(25% - 5.5em); bottom: 8em; width: 11em; height: 3em; }
   #img-a { bottom: 0.2em; height: 7.5em; }
   #img-b { bottom: 8.8em; height: 6.5em; }
-  .hud { width: 13.6em; padding: 0.2em 0.6em; }
-  #hud-a { bottom: 1em; }
-  #hud-b { top: 0.4em; }
   .talk { min-height: 0; margin: 0.3em; padding: 0.25em 0.6em; gap: 0.3em; }
   .dialogue { flex: none; width: 100%; }
   .talk button { width: 100%; height: 2.8em; font-size: 1.1em; border-radius: 0.8em; }
@@ -228,3 +210,43 @@ dialog::backdrop { background: #000a; }
 
 @media (max-width: 620px) { .menu { grid-template-columns: 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { .sp { animation: none !important; } }
+
+/* ===== Bulles et plateformes ===== */
+/* adversaire en haut à gauche, ton Pokémon en bas à droite ; la pointe ne touche pas la plateforme */
+/* --p : longueur de la pointe, --h : sa hauteur, --x / --e : décalage de l'ombre, --r : arrondi */
+.field { isolation: isolate; }
+.base { z-index: -3; }
+.sp { z-index: -2; }
+.hud { --p: 2.4em; --h: 1.7em; --e: 0.55em; --x: 0.55em; --b: 0.22em; --r: 0.7em; border-radius: var(--r); }
+#hud-a { left: calc(25% + 19.2em); bottom: 1.4em; }
+#hud-b { right: calc(25% + 13.7em); top: 0.6em; }
+/* ombre + pointe = UNE seule forme, posée sous la bulle */
+.hud::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--e) - var(--b));
+  bottom: calc(-1 * (var(--e) + var(--b)));
+  background: #40484c;
+  pointer-events: none;
+}
+#hud-a::after {
+  left: calc(-1 * (var(--p) + var(--b)));
+  right: calc(-1 * (var(--x) + var(--b)));
+  clip-path: polygon(calc(calc(var(--p) + var(--x)) + var(--r) * 0) calc(var(--r) * 1), calc(calc(var(--p) + var(--x)) + var(--r) * 0.076) calc(var(--r) * 0.617), calc(calc(var(--p) + var(--x)) + var(--r) * 0.293) calc(var(--r) * 0.293), calc(calc(var(--p) + var(--x)) + var(--r) * 0.617) calc(var(--r) * 0.076), calc(calc(var(--p) + var(--x)) + var(--r) * 1) 0px, calc(100% - var(--r) * 1) 0px, calc(100% - var(--r) * 0.617) calc(var(--r) * 0.076), calc(100% - var(--r) * 0.293) calc(var(--r) * 0.293), calc(100% - var(--r) * 0.076) calc(var(--r) * 0.617), calc(100% - var(--r) * 0) calc(var(--r) * 1), calc(100% - var(--r) * 0) calc(100% - var(--r) * 1), calc(100% - var(--r) * 0.076) calc(100% - var(--r) * 0.617), calc(100% - var(--r) * 0.293) calc(100% - var(--r) * 0.293), calc(100% - var(--r) * 0.617) calc(100% - var(--r) * 0.076), calc(100% - var(--r) * 1) 100%, 0px 100%, var(--p) calc(100% - var(--h)), calc(var(--p) + var(--x)) calc(100% - var(--h)));
+}
+#hud-b::after {
+  left: calc(var(--x) - var(--b));
+  right: calc(-1 * (var(--p) + var(--x) + var(--b)));
+  clip-path: polygon(calc(0px + var(--r) * 0) calc(var(--r) * 1), calc(0px + var(--r) * 0.076) calc(var(--r) * 0.617), calc(0px + var(--r) * 0.293) calc(var(--r) * 0.293), calc(0px + var(--r) * 0.617) calc(var(--r) * 0.076), calc(0px + var(--r) * 1) 0px, calc((100% - var(--p)) - var(--r) * 1) 0px, calc((100% - var(--p)) - var(--r) * 0.617) calc(var(--r) * 0.076), calc((100% - var(--p)) - var(--r) * 0.293) calc(var(--r) * 0.293), calc((100% - var(--p)) - var(--r) * 0.076) calc(var(--r) * 0.617), calc((100% - var(--p)) - var(--r) * 0) calc(var(--r) * 1), calc(100% - var(--p)) calc(100% - var(--h)), 100% 100%, calc(0px + var(--r) * 1) 100%, calc(0px + var(--r) * 0.617) calc(100% - var(--r) * 0.076), calc(0px + var(--r) * 0.293) calc(100% - var(--r) * 0.293), calc(0px + var(--r) * 0.076) calc(100% - var(--r) * 0.617), calc(0px + var(--r) * 0) calc(100% - var(--r) * 1));
+}
+@media (max-width: 620px) {
+  .hud { width: 16em; --p: 1.5em; --h: 1.3em; }
+  #hud-a { left: auto; right: 0.5em; }
+  #hud-b { right: auto; left: 0.5em; }
+}
+@media (orientation: portrait) and (max-width: 620px) {
+  .hud { width: 12.2em; padding: 0.2em 0.6em; --e: 0.4em; --x: 0.4em; }
+  #hud-a { bottom: 1em; }
+  #hud-b { top: 0.4em; }
+}
